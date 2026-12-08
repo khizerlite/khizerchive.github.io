@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Khizer Commercial Intelligence | US Pre-Construction & Permit Data Feeds</title>
-  <meta name="description" content="Exclusive territory pre-construction data feeds, municipal commercial building permits, and verified general contractor estimating contacts across major US metros." />
+  <meta name="description" content="Commercial permit research and named GC contacts for trade contractors. See a sourced example, check your coverage, and request a sample." />
   <style>
     :root {
       --bg: #0b1120;
@@ -156,160 +156,139 @@
     }
     .footer-flex { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
     footer a { color: #93c5fd; text-decoration: none; }
+    .proof-grid, .offers { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }
+    .proof-grid .card p + p { margin-top:10px; }
+    .proof-grid .card a { color:#93c5fd; }
+    .offer .price { margin:6px 0; }
+    .sample-form { max-width: 670px; display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    .sample-form label { display:grid; gap:6px; font-weight:600; }
+    .sample-form input, .sample-form select {
+      width:100%; min-width:0; padding:12px; border:1px solid #374151; border-radius:8px;
+      background:var(--surface); color:var(--text); font:inherit;
+    }
+    .sample-form button { justify-self:start; cursor:pointer; border:0; font-family:inherit; }
+    .form-note { margin-top:14px; color:var(--muted); }
+    .form-note a { color:#93c5fd; }
+    :focus-visible { outline:2px solid #93c5fd; outline-offset:4px; }
+    section { scroll-margin-top:100px; }
+    @media (max-width: 670px) {
+      header { position:static; }
+      .nav { flex-wrap:wrap; gap:10px; }
+      .nav-links { display:flex; flex-wrap:wrap; gap:8px 18px; }
+      .nav-links a { margin:0; }
+      .hero { padding:48px 0 36px; }
+      .proof-grid, .offers, .sample-form { grid-template-columns:1fr; }
+    }
   </style>
 </head>
 <body>
   <header>
     <div class="container nav">
-      <a class="brand" href="#">Khizer<span>Intel</span> Commercial Desk</a>
-      <nav class="nav-links">
-        <a href="#methodology">Data Sources</a>
-        <a href="#sample">Sample Feed</a>
-        <a href="#exclusivity">Territory Terms</a>
-        <a href="#contact">Contact</a>
+      <a class="brand" href="./">Khizer Commercial Intelligence</a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="sample.html">Interactive demo</a>
+        <a href="#offers">Pricing</a>
+        <a href="#contact">Request a sample</a>
       </nav>
     </div>
   </header>
-
   <main class="container">
-    <section class="hero" style="border-top:none;">
-      <div class="badge"><span class="dot"></span> US Commercial Pre-Construction &amp; Permit Intelligence</div>
-      <h1>Direct Commercial GC &amp; Municipal Permit Intelligence for Trade Contractors</h1>
-      <p class="sub">
-        We deliver verified commercial building permits ($250K–$50M+) and direct corporate estimating contacts straight to your pre-construction desk—strictly limited to <strong>1 exclusive trade partner per metro</strong>.
-      </p>
+    <section class="hero" style="border-top:none">
+      <h1>Find local commercial projects and the GC desk to contact</h1>
+      <p class="sub">Review municipal permits, named general contractors, and a next step for your estimating team. Share your trade and service area so we can check coverage before sending a sample.</p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="mailto:commercial.desk@khizerchive.tech?subject=Request%2015-Record%20Metro%20Sample">Request Complimentary 15-Record Sample</a>
-        <a class="btn btn-ghost" href="#sample">View Live Feed Structure</a>
-      </div>
-
-      <div class="stats">
-        <div class="stat-card">
-          <div class="stat-val">1 Partner / Metro</div>
-          <div class="stat-lbl">Strict 30-day territory exclusivity per trade</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-val">Corporate Verified</div>
-          <div class="stat-lbl">Zero freemail lists, zero residential handymen</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-val">Municipal Permits</div>
-          <div class="stat-lbl">Fresh commercial filings across major US metros</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-val">50 / 50 Split</div>
-          <div class="stat-lbl">Performance-aligned pilot activation terms</div>
-        </div>
-      </div>
-    </section>
-
-    <section id="methodology">
-      <h2>How Our Commercial Intelligence Desk Works</h2>
-      <p class="sec-sub">Built for commercial HVAC, roofing, plumbing, electrical, and general contracting estimating teams who want direct builder access instead of crowded public plan rooms.</p>
-      <div class="grid-3">
-        <div class="card">
-          <h3>1. Municipal Commercial Permit Tracking</h3>
-          <p>We ingest freshly issued commercial building permits ($250K+ declared valuations) directly from official city and county open-data registries before projects get saturated.</p>
-        </div>
-        <div class="card">
-          <h3>2. Corporate Decision-Maker Verification</h3>
-          <p>Every general contractor and project record is matched to active corporate domains and estimating desks—eliminating dead mailboxes, residential shops, and generic web directories.</p>
-        </div>
-        <div class="card">
-          <h3>3. Strict Single-Partner Exclusivity</h3>
-          <p>Once your firm activates a metro territory, we lock that trade feed exclusively to your estimating team so none of your local competitors receive the same pipeline.</p>
-        </div>
+        <a class="btn btn-primary" href="sample.html">Open the interactive demo</a>
+        <a class="btn btn-ghost" href="#contact">Request a metro sample</a>
       </div>
     </section>
 
     <section id="sample">
-      <h2>Sample Commercial Permit &amp; GC Feed Format</h2>
-      <p class="sec-sub">Every weekly drop arrives as a clean CSV ready for your CRM or estimating desk. Example municipal commercial filings:</p>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Metro</th>
-              <th>Permit / Filing</th>
-              <th>Declared Valuation</th>
-              <th>Scope of Work</th>
-              <th>Verification</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Dallas, TX</td>
-              <td>Commercial New Construction</td>
-              <td>$802,350</td>
-              <td>Multi-building 3-story commercial &amp; electrical scope</td>
-              <td><span class="pill">Municipal Verified</span></td>
-            </tr>
-            <tr>
-              <td>Chicago, IL</td>
-              <td>Permit #101086432</td>
-              <td>$250,000+</td>
-              <td>Full commercial building new construction</td>
-              <td><span class="pill">Municipal Verified</span></td>
-            </tr>
-            <tr>
-              <td>Austin, TX</td>
-              <td>Permit #2026-150035 BP</td>
-              <td>Commercial Filing</td>
-              <td>Commercial interior remodel, generator &amp; mechanical</td>
-              <td><span class="pill">Municipal Verified</span></td>
-            </tr>
-            <tr>
-              <td>South Texas / Gulf</td>
-              <td>Regional GC Bid Desks</td>
-              <td>Active Commercial</td>
-              <td>Direct corporate estimating lines &amp; bid desks</td>
-              <td><span class="pill">Domain Verified</span></td>
-            </tr>
-          </tbody>
-        </table>
+      <h2>See what a project record tells you</h2>
+      <div class="proof-grid">
+        <article class="card">
+          <h3>Austin Convention Center redevelopment</h3>
+          <p>Austin, TX · 500 E. 3rd St. · City permit 2026-137244 BP</p>
+          <p><strong>Construction team</strong> JE Dunn / Turner joint venture</p>
+          <p><strong>Trade bid status</strong> Unverified. The permit is evidence of a project. Confirm package availability with the construction team.</p>
+          <p><a href="https://abc.austintexas.gov/web/permit/public-search-other?t_detail=1&amp;t_selected_folderrsn=13791249">Open the City of Austin permit record</a></p>
+          <p><a href="https://jedunn.com/trade-partners/">View JE Dunn's trade partner prequalification</a></p>
+        </article>
+        <article class="card">
+          <h3>How to use the dossier</h3>
+          <p>Check the filing city and scope against your service area. Use the city record to verify the project and the GC listing to find the right contact or prequalification route.</p>
+          <p>An open bid requires separate evidence from a GC or procurement posting. A bid we can verify will include its source and deadline where available.</p>
+          <p><a href="sample.html">Browse sample permits and GC records</a></p>
+        </article>
       </div>
     </section>
 
-    <section id="exclusivity">
-      <h2>Exclusive Territory Activation Terms</h2>
-      <p class="sec-sub">Zero long-term lock-in. Test a complimentary 15-record sample for your metro first, then lock territory exclusivity under risk-reversed milestone terms.</p>
-      <div class="pricing-box">
-        <div>
-          <div style="color:#93c5fd; font-weight:600; font-size:0.86rem; text-transform:uppercase; letter-spacing:0.05em;">Dedicated Pilot Sprint</div>
-          <div class="price">$1,000 <span>total ($500 / $500 split)</span></div>
-          <p style="color:var(--muted); margin-top:10px; font-size:0.93rem;">
-            Activate your exclusive metro territory with a $500 milestone deposit via US domestic ACH (Citibank N.A.) or corporate card. The remaining $500 balance is due only upon connection with commercial bidding packages.
-          </p>
-        </div>
-        <div>
+    <section id="offers">
+      <h2>Choose a one-time pack or a metro pilot</h2>
+      <p class="sec-sub">We confirm the trade, geography, and available records before invoicing.</p>
+      <div class="offers">
+        <article class="card offer">
+          <h3>Starter Intelligence Pack</h3>
+          <div class="price">$500 <span>one-time</span></div>
           <ul class="check">
-            <li>100% exclusive single-partner lock for your trade &amp; metro</li>
-            <li>Weekly live municipal commercial building permit drops</li>
-            <li>Verified corporate GC &amp; estimating desk contacts (0% bounce standard)</li>
-            <li>Clean CRM-ready CSV deliveries direct to your estimating team</li>
-            <li>Optional monthly territory retainer ($1,250/mo, cancel anytime)</li>
+            <li>50 verified commercial permits and 50 verified commercial GC or contractor records</li>
+            <li>Executive PDF and five-tab Excel workbook</li>
+            <li>Delivery within 24 hours of payment for an agreed, verified scope</li>
           </ul>
-        </div>
+        </article>
+        <article class="card offer">
+          <h3>Exclusive Single-Partner Metro Pilot</h3>
+          <div class="price">$1,000 <span>for 30 days</span></div>
+          <ul class="check">
+            <li>One partner in the agreed metro territory</li>
+            <li>Weekly commercial permit updates and a GC bid-desk roster</li>
+            <li>Optional renewal at $1,000–$1,500 per month, based on scope</li>
+          </ul>
+        </article>
       </div>
     </section>
 
     <section id="contact">
-      <h2>Request Your Metro Sample</h2>
-      <p class="sec-sub">Email your trade and target metro to our pre-construction desk to verify territory availability and receive a complimentary 15-record sample spreadsheet.</p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="mailto:commercial.desk@khizerchive.tech?subject=Territory%20Availability%20Check">commercial.desk@khizerchive.tech</a>
-        <a class="btn btn-ghost" href="mailto:billing@khizerchive.tech">Billing &amp; Accounts: billing@khizerchive.tech</a>
-      </div>
+      <h2>Request a sample for your trade and metro</h2>
+      <form class="sample-form" id="sample-request">
+        <label>Trade
+          <select name="trade" required>
+            <option value="">Select your trade</option>
+            <option>Commercial roofing</option>
+            <option>Commercial HVAC / mechanical</option>
+            <option>Commercial electrical</option>
+            <option>Commercial plumbing</option>
+            <option>Commercial general contracting</option>
+          </select>
+        </label>
+        <label>Service area
+          <input name="metro" required maxlength="120" placeholder="Cities, metro, or ZIP codes" />
+        </label>
+        <button class="btn btn-primary" type="submit">Open email draft</button>
+      </form>
+      <p class="form-note">Review the draft in your email app before sending. You can also email <a href="mailto:commercial.desk@khizerchive.tech">commercial.desk@khizerchive.tech</a> with your trade and service area.</p>
     </section>
   </main>
-
   <footer>
     <div class="container footer-flex">
-      <div>&copy; 2026 Khizer Commercial Intelligence. All rights reserved.</div>
-      <div>
-        Pre-Construction Desk: <a href="mailto:commercial.desk@khizerchive.tech">commercial.desk@khizerchive.tech</a>
-      </div>
+      <div>Khizer Commercial Intelligence</div>
+      <a href="mailto:billing@khizerchive.tech">Billing and accounts</a>
     </div>
   </footer>
+  <script>
+    document.getElementById("sample-request").addEventListener("submit", event => {
+      event.preventDefault();
+      const fields = new FormData(event.currentTarget);
+      const metro = fields.get("metro").trim();
+      if (!metro) {
+        event.currentTarget.elements.metro.value = "";
+        event.currentTarget.reportValidity();
+        return;
+      }
+      const body = ["Hi Khizer,", "", "I'd like to check sample coverage.",
+        "Trade: " + fields.get("trade"), "Service area: " + metro].join("\n");
+      location.href = "mailto:commercial.desk@khizerchive.tech?subject=" +
+        encodeURIComponent("Commercial sample request") + "&body=" + encodeURIComponent(body);
+    });
+  </script>
 </body>
 </html>
