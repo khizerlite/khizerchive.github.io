@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://khizerlite.github.io/khizerchive.github.io/sitemap.xml
+Sitemap: https://khizerchive.tech/sitemap.xml
