@@ -169,6 +169,9 @@
     .sample-form button { justify-self:start; cursor:pointer; border:0; font-family:inherit; }
     .form-note { margin-top:14px; color:var(--muted); }
     .form-note a { color:#93c5fd; }
+    .alert-signup { max-width: 740px; }
+    .alert-signup .consent { grid-column: 1 / -1; display: flex; align-items: start; gap: 10px; font-weight: 400; }
+    .sample-form .consent input { width: auto; margin: 0.32em 0 0; accent-color: #3b82f6; }
     :focus-visible { outline:2px solid #93c5fd; outline-offset:4px; }
     section { scroll-margin-top:100px; }
     @media (max-width: 670px) {
@@ -189,6 +192,7 @@
         <a href="sample.html">Interactive demo</a>
         <a href="#offers">Pricing</a>
         <a href="#contact">Request a sample</a>
+        <a href="#bid-alerts">Bid alerts</a>
       </nav>
     </div>
   </header>
@@ -267,6 +271,43 @@
       </form>
       <p class="form-note">Review the draft in your email app before sending. You can also email <a href="mailto:commercial.desk@khizerchive.tech">commercial.desk@khizerchive.tech</a> with your trade and service area.</p>
     </section>
+
+    <section id="bid-alerts" aria-labelledby="bid-alerts-heading">
+      <h2 id="bid-alerts-heading">Get commercial bid alerts for your metro</h2>
+      <p class="sec-sub">Get occasional U.S. commercial project and bid alerts matched to your trade and service area. Confirm your signup by email.</p>
+      <div class="card alert-signup">
+        <form class="sample-form" id="bid-alert-signup" method="post" action="https://5bf98f7d.sibforms.com/serve/MUIFANSiDCXzBiBt4JnvSwGzadqhwxhYH0qU8Y7AiQ5VDOJXcSFx4xnPS2vX7tIsWtmNTsBLUAgG-hK4zFD2oyG3-sHtJ7eRWvH9y-z0bTqz7N7ePWrh0XFQee9ieoY7wp89H62uszg5_sN-BT8CqnRBkyuPhYW1bi_lm_VQn9ZeXkWlAZBN0EUbpphKvZwi5Nbi7BkO3UsdDsW76Q==" aria-describedby="bid-alerts-privacy">
+          <label>Work email
+            <input name="EMAIL" type="email" autocomplete="email" maxlength="254" required />
+          </label>
+          <label>Primary commercial trade
+            <select name="COMMERCIAL_TRADE" required>
+              <option value="">Select your trade</option>
+              <option value="1">Commercial roofing</option>
+              <option value="2">Commercial HVAC / mechanical</option>
+              <option value="3">Commercial electrical</option>
+              <option value="4">Commercial plumbing</option>
+              <option value="5">Commercial general contracting</option>
+            </select>
+          </label>
+          <label>U.S. service metro
+            <input name="SERVICE_METRO" maxlength="120" placeholder="City and state, e.g. Raleigh, NC" required />
+          </label>
+          <label class="consent">
+            <input name="OPT_IN" type="checkbox" value="1" required />
+            <span>I agree to receive commercial bid and project alerts by email from Khizerchive Tech.</span>
+          </label>
+          <div hidden aria-hidden="true">
+            <input name="email_address_check" type="text" value="" tabindex="-1" autocomplete="off" />
+          </div>
+          <input name="locale" type="hidden" value="en" />
+          <input name="html_type" type="hidden" value="simple" />
+          <button class="btn btn-primary" type="submit">Sign up for bid alerts</button>
+        </form>
+        <p class="form-note" id="bid-alerts-status" role="status" hidden></p>
+        <p class="form-note" id="bid-alerts-privacy">We use Brevo to process your signup and send the alerts you confirm. You can unsubscribe from any alert.</p>
+      </div>
+    </section>
   </main>
   <footer>
     <div class="container footer-flex">
@@ -275,6 +316,40 @@
     </div>
   </footer>
   <script>
+    const signup = document.getElementById("bid-alert-signup");
+    const workEmail = signup.elements.EMAIL;
+    const serviceMetro = signup.elements.SERVICE_METRO;
+    const signupButton = signup.querySelector('button[type="submit"]');
+    const signupStatus = document.getElementById("bid-alerts-status");
+    const personalEmailDomains = /^(?:gmail\.com|googlemail\.com|yahoo\.com|ymail\.com|outlook\.com|hotmail\.com|live\.com|msn\.com|aol\.com|icloud\.com|me\.com|proton(?:mail)?\.com|pm\.me)$/i;
+    workEmail.addEventListener("input", () => workEmail.setCustomValidity(""));
+    serviceMetro.addEventListener("input", () => serviceMetro.setCustomValidity(""));
+    signup.addEventListener("submit", async event => {
+      event.preventDefault();
+      if (signupButton.disabled) return;
+      const emailDomain = workEmail.value.trim().split("@").at(-1);
+      if (personalEmailDomains.test(emailDomain)) workEmail.setCustomValidity("Enter your company email address.");
+      if (!serviceMetro.value.trim()) serviceMetro.setCustomValidity("Enter your U.S. service metro.");
+      if (!signup.reportValidity()) return;
+
+      signupButton.disabled = true;
+      signupStatus.hidden = false;
+      signupStatus.textContent = "Submitting your signup…";
+      try {
+        const result = await fetch(signup.action, {
+          method: "POST",
+          body: new URLSearchParams(new FormData(signup))
+        });
+        if (!result.ok || !(await result.json()).success) throw new Error("Signup failed");
+        signup.reset();
+        signupStatus.textContent = "Check your work inbox for a confirmation email. Click the link to finish signing up.";
+      } catch {
+        signupStatus.textContent = "We couldn’t submit your signup. Please try again.";
+      } finally {
+        signupButton.disabled = false;
+      }
+    });
+
     document.getElementById("sample-request").addEventListener("submit", event => {
       event.preventDefault();
       const fields = new FormData(event.currentTarget);
