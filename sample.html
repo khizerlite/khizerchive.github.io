@@ -55,6 +55,8 @@
   .foot { margin-top:28px; padding-top:16px; border-top:1px solid var(--border); display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; font-size:12px; color:var(--muted); }
   .hero > div, .card { min-width:0; }
   .hero-cta { display:inline-block; white-space:normal; width:fit-content; max-width:100%; }
+  .hero-actions { display:flex; flex-wrap:wrap; align-items:center; gap:12px; }
+  .hero-actions .home-link { margin:0; }
   .meta { max-width:680px; line-height:1.55; }
   .home-link { display:inline-block; margin-bottom:14px; color:#93c5fd; }
   .field { overflow-wrap:anywhere; }
@@ -78,7 +80,10 @@
       <h1>Commercial permit and GC demo</h1>
       <p class="meta">This snapshot includes municipal records from Austin, Raleigh, and Orlando. Use the city link to verify a record. Bid status is unverified for every permit shown. A GC prequalification link is a way to register with that GC.</p>
     </div>
-    <a class="hero-cta" href="./#contact">Request a sample for your metro</a>
+    <div class="hero-actions">
+      <a class="hero-cta" href="./#contact">Request a sample for your metro</a>
+      <a class="home-link" href="./#bid-alerts">Get commercial bid alerts</a>
+    </div>
   </div>
 
   <div class="controls">
