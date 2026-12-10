@@ -203,7 +203,20 @@
       <div class="cta-row">
         <a class="btn btn-primary" href="sample.html">Open the interactive demo</a>
         <a class="btn btn-ghost" href="#contact">Request a metro sample</a>
+        <a class="btn btn-ghost" href="#current-bid">See a Raleigh bid</a>
       </div>
+    </section>
+
+    <section id="current-bid" aria-labelledby="current-bid-heading">
+      <h2 id="current-bid-heading">Raleigh commercial bid brief</h2>
+      <article class="card">
+        <h3>GoRaleigh trench drain construction</h3>
+        <p>City of Raleigh · 4104 Poole Road · Solicitation 274-GORALTRENCHDRAINS03-2026</p>
+        <p>The city is seeking a contractor for trench drains, catch basins, stormwater piping, concrete repairs, and pavement markings. The posted schedule calls for sealed bids by <time id="raleigh-bid-deadline" datetime="2026-12-15T11:00:00-05:00">December 15, 2026 at 11 a.m. Eastern</time>. <span id="raleigh-bid-expired" hidden>The listed deadline has passed.</span></p>
+        <p>The notice says the pre-bid meeting already took place. Check the meeting minutes and latest addenda for any requirements before pricing.</p>
+        <p><a href="https://evp.nc.gov/solicitations/details/?id=d580d51d-99d7-f111-a05a-001dd80fedb8">Read the official North Carolina solicitation</a></p>
+        <p><a href="#bid-alerts">Sign up for bids in your trade and metro</a></p>
+      </article>
     </section>
 
     <section id="sample">
@@ -316,6 +329,9 @@
     </div>
   </footer>
   <script>
+    const raleighDeadline = document.getElementById("raleigh-bid-deadline");
+    document.getElementById("raleigh-bid-expired").hidden = Date.now() < Date.parse(raleighDeadline.dateTime);
+
     const signup = document.getElementById("bid-alert-signup");
     const workEmail = signup.elements.EMAIL;
     const serviceMetro = signup.elements.SERVICE_METRO;
